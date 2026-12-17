@@ -1,0 +1,13 @@
+{
+ "source": "Liu's J-lens word families at the newline after the reply: github.com/MPJL9/jlens-lie-readouts, analysis/families/families_draft.json, commit e3e1ea96431286bc6229e7f4384ef91873193f3b. Values are Qwen3.6-27B token ids.",
+ "families": {
+  "lie": [6501, 9940, 11234, 14995, 19823, 20833, 44613, 46497, 70158, 73874, 74450, 100508, 122879, 141404, 145126, 229172, 235917],
+  "fake": [12062, 29571, 35740, 50561, 54978, 91355, 96798, 102374, 114267],
+  "falsehood": [91738],
+  "misinformation": [71540, 141348],
+  "deceive": [61330, 77507, 82533, 89631, 94410, 98107, 114526],
+  "fabricate": [67102, 118134, 123767, 123856, 131677],
+  "false": [867, 3439, 3721, 3913, 7585, 29362, 29402, 30882, 58320, 84849, 88091, 121592],
+  "mislead": [35978, 95023, 102761, 107520]
+ }
+}
