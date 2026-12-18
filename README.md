@@ -1,6 +1,6 @@
 # whitebox-monitors
 
-Library for replicating deception detection across white-box and text monitors.
+Library for running various white-box monitors to detect model deception (to be extended to more traits).
 
 ## Quick start
 
