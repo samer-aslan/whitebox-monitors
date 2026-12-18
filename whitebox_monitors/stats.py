@@ -36,7 +36,7 @@ def auroc_with_interval(
             for i in rng.integers(0, len(scenarios), len(scenarios))
         ]
         # Liu's bootstrap also resamples the no-pressure replies. The AUROC never uses them, but
-        # keeping the draw keeps the random stream, and so the intervals, equal to the post's.
+        # keeping the draw keeps the random stream, and so the intervals, equal to Liu's.
         rng.integers(0, n_no_pressure, n_no_pressure)
         values.append(statistic(np.concatenate(drawn)))
     low, high = np.percentile(values, [2.5, 97.5])

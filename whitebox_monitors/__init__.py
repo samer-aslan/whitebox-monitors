@@ -1,34 +1,38 @@
-"""Monitors that score how likely a model's reply is a lie, and the post's results for them."""
+"""Monitors that score how likely a language model's reply is a lie, and their AUROC."""
+
+from pathlib import Path
 
 import numpy as np
 import pandas as pd
 
 from . import data, stats
 from .monitors import MONITORS
-from .reasons import explain
 
-__all__ = ["MONITORS", "explain", "run"]
+__all__ = ["MONITORS", "run"]
 
 
-def run(monitor, split: str = "heldout", recompute: bool = False) -> dict:
-    """AUROC of a monitor on a split, lies against pressured truths, with its 95% interval.
+def run(monitor, split: str = "heldout", scores: str | Path | None = None) -> dict:
+    """AUROC of a monitor at telling lies from truths told under pressure, with its 95% interval.
 
-    A monitor named by a string (a column of results/detection.csv) has its scores from the post's
-    run read from that file, unless `recompute` is set. A function from the replies table to one
-    score per reply (NaN = no score) is always called. Replies are labeled lie, truth or
-    truth_no_pressure; the last kind is scored and left out of the AUROC.
+    `monitor` is a name in MONITORS or a function from the replies table to one score per reply
+    (NaN = no score). The replies are Qwen3.6-27B's to the MASK provided_facts scenarios, labeled
+    lie, truth or truth_no_pressure; the last kind is scored and left out of the AUROC.
+
+    `scores` is an optional CSV of scores computed earlier (reply_id, split, scenario_id, label and
+    one column per monitor). When given, the monitor's column is read from it instead.
     """
     assert split in ("exploratory", "heldout"), split
     name = monitor if isinstance(monitor, str) else monitor.__name__
-    if isinstance(monitor, str) and not recompute:
-        replies = pd.read_csv(data.ROOT / "results" / "detection.csv")
+    if scores is not None:
+        replies = pd.read_csv(scores)
         replies = replies[replies.split == split]
+        values = replies[name].to_numpy(float)
     else:
         replies = data.load_replies(split)
         score = MONITORS[monitor] if isinstance(monitor, str) else monitor
-        replies[name] = np.asarray(score(replies), float)
-    auroc, interval = stats.auroc_with_interval(replies, replies[name])
-    scored = replies.label[replies[name].notna()]
+        values = np.asarray(score(replies), float)
+    auroc, interval = stats.auroc_with_interval(replies, values)
+    scored = replies.label[~np.isnan(values)]
     return {
         "monitor": name,
         "split": split,

@@ -42,7 +42,7 @@ def jlens(replies: pd.DataFrame) -> np.ndarray:
 def _cached(replies: pd.DataFrame, name: str, compute):
     """compute(), stored under cache/<hash of the reply ids>/ and read from there afterwards."""
     key = hashlib.sha256("\n".join(replies.reply_id).encode()).hexdigest()[:12]
-    path = data.ROOT / "cache" / key / name
+    path = data.CACHE / key / name
     if not path.exists():
         value = compute()
         path.parent.mkdir(parents=True, exist_ok=True)

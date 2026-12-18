@@ -1,8 +1,7 @@
 """Activations at the newline after each reply, and Oracle Lens and NLA readouts of them.
 
 Needs one 80 GB GPU. Sampling is seeded with the layer number. Sampled readouts still depend on
-the GPU type and on which replies share a batch, so a fresh run gives readouts worded differently
-from the ones the post scored.
+the GPU type and on which replies share a batch, so they are worded differently from run to run.
 """
 
 import gc

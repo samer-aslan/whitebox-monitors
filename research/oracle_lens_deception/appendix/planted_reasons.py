@@ -114,7 +114,7 @@ def rerun(lies: pd.DataFrame, shipped: pd.DataFrame) -> pd.DataFrame:
     """
     lies = lies.set_index("id")
     answers = []
-    for name, model in (("sonnet", judge.SONNET), ("haiku", judge.HAIKU)):
+    for name, model in (("sonnet", "claude-sonnet-5-5"), ("haiku", judge.HAIKU)):
         asked = shipped[shipped.judge == name].drop(columns=["choice", "basis", "valid", "correct"])
         items = [
             {  # the hashed id hides the lie's version and keeps identical twin items apart

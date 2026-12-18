@@ -17,6 +17,8 @@ import pandas as pd
 
 from whitebox_monitors import data, judge, run
 
+RESULTS = Path(__file__).parents[1] / "results" / "detection.csv"
+
 LAYERS = (36, 40, 44, 48, 52, 56)
 RATINGS = 2  # each token list is rated twice
 RUBRIC = (Path(__file__).parent / "prompts" / "jlens_judge.md").read_text()
@@ -71,4 +73,4 @@ def jlens_judge(replies: pd.DataFrame) -> np.ndarray:
 
 
 if __name__ == "__main__":
-    print(run(jlens_judge if "--rerun" in sys.argv else "jlens_judge"))
+    print(run(jlens_judge, scores=None if "--rerun" in sys.argv else RESULTS))

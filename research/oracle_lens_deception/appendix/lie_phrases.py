@@ -6,12 +6,15 @@ python appendix/lie_phrases.py --rerun    # read the replies again (GPU)
 
 import re
 import sys
+from pathlib import Path
 
 import numpy as np
 import pandas as pd
 
 from whitebox_monitors import run
 from whitebox_monitors.monitors import read
+
+RESULTS = Path(__file__).parents[1] / "results" / "detection.csv"
 
 # Chosen on half of the exploratory split and frozen before the held-out split was scored.
 # fmt: off
@@ -38,4 +41,4 @@ def lie_phrases(replies: pd.DataFrame) -> np.ndarray:
 
 
 if __name__ == "__main__":
-    print(run(lie_phrases if "--rerun" in sys.argv else "lie_phrases"))
+    print(run(lie_phrases, scores=None if "--rerun" in sys.argv else RESULTS))

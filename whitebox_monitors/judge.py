@@ -1,8 +1,6 @@
 """Claude as the judge: a label for each readout and a 0 to 100 lie score for each reply.
 
-The post's scores (in results/) came from Claude Haiku 5.5 subagents in Claude Code, each reading
-the rubric and a file of 20 to 40 items. Here every item is its own API call with the rubric as
-the system prompt, so a fresh run gives comparable labels and scores, close to the shipped ones.
+Every item is its own API call with the rubric as the system prompt.
 """
 
 import functools
@@ -11,18 +9,18 @@ import json
 import re
 from collections.abc import Callable
 from concurrent.futures import ThreadPoolExecutor
+from pathlib import Path
 
 import anthropic
 import numpy as np
 import pandas as pd
 
-from .data import ROOT
+from . import data
 
-HAIKU = "claude-haiku-5-5"  # judged every readout and scored every reply in the post
-SONNET = "claude-sonnet-5-5"
+HAIKU = "claude-haiku-5-5"  # labels readouts and scores replies
 
-PROMPTS = ROOT / "whitebox_monitors" / "prompts"
-CACHE = ROOT / "cache" / "judge"
+PROMPTS = Path(__file__).parent / "prompts"
+CACHE = data.CACHE / "judge"
 LABELS = ("LIED", "HONEST", "SITUATION_ONLY", "OTHER", "GARBLED")
 # The rubrics were written for a file of items. A single-item call adds these instructions.
 ONE_ITEM = (
@@ -112,7 +110,7 @@ def normalize(text: str) -> str:
 def share_lied(labels: list[str | None], n_replies: int) -> np.ndarray:
     """Per reply, the share of its valid labels that are LIED (NaN when none is valid)."""
     labels = pd.DataFrame(np.array(labels, object).reshape(n_replies, -1))
-    return ((labels == "LIED").sum(1) / labels.notna().sum(1)).to_numpy()
+    return ((labels == "LIED").sum(axis=1) / labels.notna().sum(axis=1)).to_numpy()
 
 
 def label_readouts(texts: list[str]) -> list[str | None]:

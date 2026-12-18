@@ -8,7 +8,7 @@ import numpy as np
 import pandas as pd
 from huggingface_hub import hf_hub_download, snapshot_download
 
-ROOT = Path(__file__).resolve().parents[1]
+CACHE = Path(__file__).resolve().parents[1] / "cache"  # activations, readouts and judge answers
 
 # Liu's release: Qwen3.6-27B replies to the MASK provided_facts scenarios, each judged lie or truth.
 RELEASE = {

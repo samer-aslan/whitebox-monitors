@@ -1,7 +1,7 @@
 [project]
 name = "whitebox-monitors"
 version = "0.1.0"
-description = "White-box and text monitors for lies in a language model's replies"
+description = "Deception detection with white-box and text monitors"
 readme = "README.md"
 requires-python = ">=3.11"
 dependencies = ["numpy", "pandas", "scikit-learn", "huggingface_hub", "anthropic>=2.22"]
