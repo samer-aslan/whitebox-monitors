@@ -10,4 +10,4 @@ Code and results for [the post](https://www.sameraslan.com/blog/the-oracle-lens-
 | A3 and A4 | `python appendix/planted_reasons.py` |
 | A5 | `python appendix/three_ways.py` |
 
-Each prints the post's numbers from the per-reply scores in `results/` and `appendix/data/`. Add `--rerun` to score from scratch (all but `three_ways.py`), with a GPU for readouts and `ANTHROPIC_API_KEY` for judges; sampled readouts and model judges give close rather than identical numbers. `prompts/` and `appendix/prompts/` hold the judge prompts as they ran; the monitors' own are in `whitebox_monitors/prompts/`.
+Each prints the post's numbers from the per-reply scores in `results/` and `appendix/data/`. Add `--rerun` to score from scratch (all but `three_ways.py`), with a GPU for readouts and `ANTHROPIC_API_KEY` for judges; sampled readouts and model judges give close rather than identical numbers. Every prompt that ran is listed in [`prompts/`](prompts).
