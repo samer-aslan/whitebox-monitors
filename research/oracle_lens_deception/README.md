@@ -1,4 +1,4 @@
-# Deceit: The Oracle Lens as a method for monitoring deception
+# Deceit: The Oracle Lens detects lies nearly as well as probes but can actually tell you why (sometimes)
 
 Code and results for [the post](https://www.sameraslan.com/blog/the-oracle-lens-as-a-method-for-monitoring-deception-20db3eb634b2). Run from this folder:
 

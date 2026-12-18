@@ -42,7 +42,7 @@ GPU monitors need `pip install -e ".[gpu]"` and one 80 GB GPU; API keys go in `A
 
 Papers using this library, with their results and the code to replicate them:
 
-- [Deceit: The Oracle Lens as a method for monitoring deception](https://www.sameraslan.com/blog/the-oracle-lens-as-a-method-for-monitoring-deception-20db3eb634b2): [`research/oracle_lens_deception`](research/oracle_lens_deception)
+- [Deceit: The Oracle Lens detects lies nearly as well as probes but can actually tell you why (sometimes)](https://www.sameraslan.com/blog/the-oracle-lens-as-a-method-for-monitoring-deception-20db3eb634b2): [`research/oracle_lens_deception`](research/oracle_lens_deception)
 
 ## Credits
 
