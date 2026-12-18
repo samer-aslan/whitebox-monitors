@@ -15,7 +15,7 @@ run("probe")
 # {'monitor': 'probe', 'split': 'heldout', 'auroc': 0.959, 'ci': (0.929, 0.985), 'n_lies': 101, 'n_truths': 54}
 ```
 
-Any function that gives one score per reply is a monitor:
+You can create custom monitors like so:
 
 ```python
 def reply_length(replies):
