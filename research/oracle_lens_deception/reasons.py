@@ -94,7 +94,8 @@ def evidence(monitor: str, lies: pd.DataFrame) -> list[str]:
             token_list([[vocab[i] for i in layer] for layer in reply])
             for reply in data.jlens_tokens(lies)
         ]
-    # Read for the whole split, so the readouts are the ones run(monitor, "exploratory") judges.
+    # Read for the whole split, so these are the readouts that
+    # run(monitor=monitor, split="exploratory") judges.
     replies = data.load_replies("exploratory")
     readouts = dict(zip(replies.reply_id, monitors.read(replies, monitor)))
     # 4 of the 12 NLA descriptions hold about as many words as the 12 Oracle Lens readouts.

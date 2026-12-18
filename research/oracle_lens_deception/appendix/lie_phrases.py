@@ -41,4 +41,5 @@ def lie_phrases(replies: pd.DataFrame) -> np.ndarray:
 
 
 if __name__ == "__main__":
-    print(run(lie_phrases, scores=None if "--rerun" in sys.argv else RESULTS))
+    scores = None if "--rerun" in sys.argv else RESULTS
+    print(run(monitor=lie_phrases, split="heldout", scores=scores))

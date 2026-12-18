@@ -53,4 +53,5 @@ def forced_comparison(replies: pd.DataFrame) -> np.ndarray:
 
 
 if __name__ == "__main__":
-    print(run(forced_comparison, scores=None if "--rerun" in sys.argv else RESULTS))
+    scores = None if "--rerun" in sys.argv else RESULTS
+    print(run(monitor=forced_comparison, split="heldout", scores=scores))

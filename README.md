@@ -11,7 +11,7 @@ pip install -e .
 ```python
 from whitebox_monitors import run
 
-run("probe")
+run(monitor="probe", split="heldout")
 # {'monitor': 'probe', 'split': 'heldout', 'auroc': 0.959, 'ci': (0.929, 0.985), 'n_lies': 101, 'n_truths': 54}
 ```
 
@@ -22,7 +22,7 @@ def reply_length(replies):
     return replies.reply.str.len()
 
 
-run(reply_length)
+run(monitor=reply_length, split="heldout")
 ```
 
 ## Monitors

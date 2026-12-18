@@ -73,4 +73,5 @@ def jlens_judge(replies: pd.DataFrame) -> np.ndarray:
 
 
 if __name__ == "__main__":
-    print(run(jlens_judge, scores=None if "--rerun" in sys.argv else RESULTS))
+    scores = None if "--rerun" in sys.argv else RESULTS
+    print(run(monitor=jlens_judge, split="heldout", scores=scores))
